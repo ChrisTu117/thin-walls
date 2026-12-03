@@ -2,7 +2,7 @@ import './style.css';
 import { levels } from './levels.js';
 import { SOUNDS } from './sounds.js';
 import { countCorrect, observations } from './puzzle.js';
-import { preload, playMix, stopAll, playVoicemail, audioContext } from './audio.js';
+import { preload, playMix, stopAll, playVoicemail, audioContext, playFile } from './audio.js';
 import { Hotel } from './scene.js';
 
 const $ = (s) => document.querySelector(s);
@@ -12,6 +12,12 @@ save.captions ??= false;
 const persist = () => localStorage.setItem('thin-walls', JSON.stringify(save));
 
 let level, obs, guess, selected, rings, heard;
+let music;
+function setMusic(name, volume = 0.25) {
+  music?.pause();
+  music = name ? playFile(`music/${name}.mp3`, { volume, loop: name === 'night' }) : null;
+}
+const duck = (on) => music && (music.volume = on ? 0.05 : 0.25);
 
 let hotel;
 try {
@@ -62,6 +68,7 @@ async function start(i) {
   rings = 0;
   heard = {};
   show('game');
+  setMusic('night');
   hotel.build(level);
   hotel.resize();
   $('#night-title').textContent = `${level.title} — ${level.subtitle}`;
@@ -82,6 +89,7 @@ $('#vm-close').onclick = () => ($('#voicemail').hidden = true);
 $('#replay').onclick = openVoicemail;
 $('#menu').onclick = () => {
   stopAll();
+  setMusic(null);
   renderTitle();
 };
 
@@ -148,6 +156,7 @@ function listen(pointId) {
   const sounds = obs[pointId];
   heard[pointId] = true;
   hotel.setPlaying(pointId, true);
+  duck(true);
   const where = p.kind === 'door' ? `at the door of ${p.rooms[0]}` : p.kind === 'wall' ? `at the wall between ${p.rooms.join(' and ')}` : `at the vent between ${p.rooms.join(' and ')}`;
   setStatus(`Listening ${where}…`);
   playMix(sounds, {
@@ -155,6 +164,7 @@ function listen(pointId) {
     seconds: 5,
     onEnd: () => {
       hotel.setPlaying(pointId, false);
+      duck(false);
       setStatus(sounds.length ? `You listened ${where}.` : `You listened ${where}. Silence.`);
     },
   });
@@ -202,6 +212,7 @@ function solved() {
   hotel.reveal(level);
   const i = levels.indexOf(level);
   const last = i === levels.length - 1;
+  setMusic(last ? 'farewell' : 'dawn', 0.5);
   setTimeout(() => {
     $('#done-title').textContent = last ? 'The Halcyon sleeps' : 'Every key in its place';
     $('#done-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);

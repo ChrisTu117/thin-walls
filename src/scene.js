@@ -1,6 +1,6 @@
 // Three.js dollhouse view of one hotel wing: rooms in cross-section, listening points as
 // small glowing markers, key tags as labels. Props are GLB models in public/models/
-// (generated with Meshy and Hyper3D); simple shapes stand in when a model is missing.
+// (generated with Hyper3D Rodin); simple shapes stand in when a model is missing.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
@@ -39,8 +39,8 @@ export class Hotel {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x0b1020);
-    this.scene.fog = new THREE.Fog(0x0b1020, 18, 40);
-    this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    this.scene.fog = new THREE.Fog(0x0b1020, 40, 90);
+    this.camera = new THREE.PerspectiveCamera(26, 1, 0.1, 200);
     this.scene.add(new THREE.HemisphereLight(0x8fa3d6, 0x2a2030, 1.4));
     const moon = new THREE.DirectionalLight(0x9fb4ff, 1.1);
     moon.position.set(-6, 10, 8);
@@ -97,6 +97,11 @@ export class Hotel {
       const g = new THREE.Group();
       g.position.copy(c);
       const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.1), wallMat.clone());
+      back.material.color.offsetHSL(((r.col * 37 + r.floor * 11) % 7) / 70 - 0.04, 0, 0);
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.1), new THREE.MeshBasicMaterial({ color: 0x31407a }));
+      win.position.set(-W / 2 + 1.0, H * 0.58, -D / 2 + 0.06);
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.06, 0.12), trimMat);
+      sill.position.set(-W / 2 + 1.0, H * 0.58 - 0.58, -D / 2 + 0.1);
       back.position.set(0, H / 2, -D / 2);
       back.receiveShadow = true;
       const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.1, D), floorMat);
@@ -104,16 +109,16 @@ export class Hotel {
       const ceil = new THREE.Mesh(new THREE.BoxGeometry(W + GAP, 0.12, D), trimMat);
       ceil.position.y = H;
       const left = new THREE.Mesh(new THREE.BoxGeometry(0.1, H, D), trimMat);
-      left.position.x = -W / 2;
+      left.position.set(-W / 2, H / 2, 0);
       const right = left.clone();
-      right.position.x = W / 2;
+      right.position.set(W / 2, H / 2, 0);
       // door on the back wall (to the corridor behind)
       const doorMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2, 0.05), new THREE.MeshStandardMaterial({ color: 0x6b3f22, roughness: 0.6 }));
       doorMesh.position.set(W / 2 - 0.8, 1, -D / 2 + 0.08);
       const lamp = new THREE.PointLight(0xffc27a, 0.8, 8, 1.4);
       lamp.position.set(0, H - 0.4, 0);
       lamp.castShadow = true;
-      g.add(back, floor, ceil, left, right, doorMesh, lamp);
+      g.add(back, win, sill, floor, ceil, left, right, doorMesh, lamp);
       for (const m of [back, floor]) {
         m.userData = { room: r.id };
         this.pickables.push(m);
@@ -127,6 +132,16 @@ export class Hotel {
       this.#furnish(r.id);
     }
 
+    const totalW = this.cols * (W + GAP);
+    const topY = this.floors * (H + GAP);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(totalW + 0.6, 0.35, D + 0.4), new THREE.MeshStandardMaterial({ color: 0x3a2433, roughness: 0.9 }));
+    roof.position.set(0, topY + 0.1, 0);
+    const ground = new THREE.Mesh(new THREE.BoxGeometry(totalW + 4, 0.3, D + 3), new THREE.MeshStandardMaterial({ color: 0x151827, roughness: 1 }));
+    ground.position.set(0, -0.2, 0.5);
+    ground.receiveShadow = true;
+    const sign = this.#label('<div class="hotel-sign">HOTEL HALCYON</div>');
+    sign.position.set(0, topY + 0.55, D / 2);
+    this.group.add(roof, ground, sign);
     for (const p of level.points) this.#addMarker(p);
     this.#frameCamera();
   }
@@ -140,11 +155,11 @@ export class Hotel {
   #frameCamera() {
     if (!this.level) return;
     const width = this.cols * (W + GAP);
-    const height = this.floors * (H + GAP);
+    const height = this.floors * (H + GAP) + 1;
     const fov = (this.camera.fov * Math.PI) / 180;
     const distH = height / 2 / Math.tan(fov / 2);
     const distW = width / 2 / Math.tan(fov / 2) / this.camera.aspect;
-    const dist = Math.max(distH, distW) * 1.18 + D;
+    const dist = Math.max(distH, distW) * 1.2 + D;
     this.camera.position.set(0, height / 2, dist);
     this.camera.lookAt(0, height / 2 - 0.2, 0);
   }
