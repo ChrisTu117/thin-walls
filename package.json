@@ -1,0 +1,25 @@
+{
+  "name": "thin-walls",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "design": "node scripts/design-points.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true
+}

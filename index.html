@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thin Walls — a listening puzzle</title>
+<meta name="description" content="A night porter, a dropped key rack, and walls thin enough to hear through. A listening puzzle in six nights." />
+</head>
+<body>
+<section id="title" class="screen">
+  <div class="title-card">
+    <h1>Thin Walls</h1>
+    <p class="tag-line">A listening puzzle in six nights at the Hotel Halcyon</p>
+    <p class="intro">You are the night porter. Every night the key tags come off the rack. You can't open the doors, but the walls are thin. Listen, work out who is sleeping where, and hang every key before dawn.</p>
+    <div class="row"><button id="play" class="primary">Play</button></div>
+    <div id="nights"></div>
+    <label class="toggle"><input type="checkbox" id="captions" /> Caption mode (write out what you hear, for players who can't use sound)</label>
+    <p class="hint">Best with headphones.</p>
+  </div>
+</section>
+
+<section id="game" class="screen" hidden>
+  <header>
+    <button id="menu" title="Back to the title screen">☰</button>
+    <h2 id="night-title"></h2>
+    <button id="replay" title="Replay tonight's voicemail">✉ Voicemail</button>
+    <button id="help" title="How to play">?</button>
+  </header>
+  <div id="stage"></div>
+  <aside>
+    <h3>Register</h3>
+    <p class="dim small">Pick a guest's key, then click their room. Click a sound to hear what it's like.</p>
+    <div id="register"></div>
+    <ul id="clues"></ul>
+    <h3>Listening notes</h3>
+    <ul id="log"></ul>
+    <div class="bell-row"><span id="placed"></span><button id="bell" class="primary">🔔 Ring the dawn bell</button></div>
+  </aside>
+  <footer id="status"></footer>
+</section>
+
+<section id="credits" class="screen" hidden>
+  <div class="title-card">
+    <h1>Thin Walls</h1>
+    <p>Thanks for listening.</p>
+    <p class="small">Sound effects, voice and music made with ElevenLabs. 3D props made with Meshy and Hyper3D Rodin. Code written with Claude.</p>
+    <button id="credits-back" class="primary">Back to the title</button>
+  </div>
+</section>
+
+<div id="voicemail" class="modal" hidden>
+  <div class="card">
+    <div class="vm-head">✉ Voicemail from Margaret, the day manager · <span id="vm-title"></span></div>
+    <p id="vm-text"></p>
+    <button id="vm-close" class="primary">Start listening</button>
+  </div>
+</div>
+
+<div id="howto" class="modal" hidden>
+  <div class="card">
+    <h3>How to play</h3>
+    <ol>
+      <li>Every guest in the register makes certain sounds. Click a sound to hear it.</li>
+      <li>Click a glowing point to listen. At a <b>door</b> you hear one room. At a <b>wall</b> or <b>vent</b> you hear both rooms on either side, muffled, with no way to tell which side a sound comes from.</li>
+      <li>Empty rooms and quiet guests make no sound at all.</li>
+      <li>Pick a guest, then click a room to hang their key. Click a room again to take its key back.</li>
+      <li>Ring the dawn bell to check. You're told how many keys are right, not which ones. Solve it on the first ring for three stars.</li>
+    </ol>
+    <button id="howto-close" class="primary">Got it</button>
+  </div>
+</div>
+
+<div id="done" class="modal" hidden>
+  <div class="card">
+    <h3 id="done-title"></h3>
+    <div id="done-stars" class="stars"></div>
+    <p id="done-text"></p>
+    <div class="row"><button id="done-menu">Nights</button><button id="next" class="primary"></button></div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
