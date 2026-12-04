@@ -3,7 +3,7 @@ import { levels } from './levels.js';
 import { SOUNDS } from './sounds.js';
 import { countCorrect, observations } from './puzzle.js';
 import { preload, playMix, stopAll, playVoicemail, audioContext, playFile } from './audio.js';
-import { Hotel } from './scene.js';
+import { Hotel, probeModel } from './scene.js';
 
 const $ = (s) => document.querySelector(s);
 const save = JSON.parse(localStorage.getItem('thin-walls') ?? '{}');
@@ -246,6 +246,6 @@ $('#play').onclick = () => {
 };
 
 // test hook used by the Playwright checks
-window.__thinWalls = { levels, get level() { return level; }, get guess() { return guess; }, hangKey, select: (id) => { selected = id; updateRegister(); }, start, snapshot: () => hotel.snapshot() };
+window.__thinWalls = { probeModel, levels, get level() { return level; }, get guess() { return guess; }, hangKey, select: (id) => { selected = id; updateRegister(); }, start, snapshot: () => hotel.snapshot() };
 
 renderTitle();

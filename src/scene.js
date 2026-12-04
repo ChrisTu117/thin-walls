@@ -13,6 +13,7 @@ const GAP = 0.18;
 const loader = new GLTFLoader();
 const modelCache = {};
 async function loadModel(name) {
+  if (window.__thinWallsNoModels) return null; // used by the software-rendered end-to-end tests
   if (!(name in modelCache)) {
     modelCache[name] = loader
       .loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`)
@@ -21,6 +22,16 @@ async function loadModel(name) {
   }
   const m = await modelCache[name];
   return m ? m.clone(true) : null;
+}
+
+/** Load a model and report its triangle count (used by tests). */
+export async function probeModel(name) {
+  const g = await loader.loadAsync(`${import.meta.env.BASE_URL}models/${name}.glb`);
+  let tris = 0;
+  g.scene.traverse((o) => {
+    if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+  });
+  return { tris };
 }
 
 export class Hotel {

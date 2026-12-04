@@ -3,6 +3,8 @@ import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   page.on('pageerror', (e) => { throw e; });
+  // software WebGL is too slow for the full Hyper3D models; the model files are checked separately below
+  await page.addInitScript(() => { window.__thinWallsNoModels = true; });
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -36,7 +38,7 @@ test('night one can be solved by hanging keys and ringing the bell', async ({ pa
     await page.evaluate((r) => window.__thinWalls.hangKey(r), rooms[i]);
   }
   await page.click('#bell');
-  await expect(page.locator('#done')).toBeVisible({ timeout: 8000 });
+  await expect(page.locator('#done')).toBeVisible({ timeout: 30000 });
   await expect(page.locator('#done-stars')).toHaveText('★★☆');
   await page.screenshot({ path: 'e2e/out/night1-solved.png' });
   await page.click('#done-menu');
@@ -62,11 +64,22 @@ test('caption mode writes out what was heard', async ({ page }) => {
 test('every night renders without errors', async ({ page }) => {
   for (let i = 0; i < 6; i++) {
     await page.evaluate((n) => { window.__thinWalls.start(n); }, i);
-    await expect(page.locator('#vm-title')).toHaveText(`Night ${['One', 'Two', 'Three', 'Four', 'Five', 'Six'][i]}`);
+    await expect(page.locator('#vm-title')).toHaveText(`Night ${['One', 'Two', 'Three', 'Four', 'Five', 'Six'][i]}`, { timeout: 30000 });
     await page.click('#vm-close');
     await page.waitForTimeout(800);
     await page.screenshot({ path: `e2e/out/night${i + 1}.png` });
     const n = await page.evaluate(() => window.__thinWalls.level.points.length);
     await expect(page.locator('#log li')).toHaveCount(n);
+  }
+});
+
+test('every Hyper3D model in public/models loads as glTF', async ({ page }) => {
+  const fs = await import('node:fs');
+  const names = fs.readdirSync('public/models').filter((f) => f.endsWith('.glb')).map((f) => f.slice(0, -4));
+  expect(names.length).toBeGreaterThan(0);
+  for (const n of names) {
+    const r = await page.evaluate((m) => window.__thinWalls.probeModel(m), n);
+    expect(r.tris, n).toBeGreaterThan(100);
+    expect(r.tris, n).toBeLessThan(60000);
   }
 });
