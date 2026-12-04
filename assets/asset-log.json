@@ -1,0 +1,333 @@
+[
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/cello.mp3",
+    "prompt": "a solo cello practising a slow melancholy phrase in a small hotel room, loopable",
+    "params": {
+      "text": "a solo cello practising a slow melancholy phrase in a small hotel room, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:21:32.748Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/snore.mp3",
+    "prompt": "a man snoring loudly and steadily in a quiet hotel room at night, heard through a wooden door, loopable",
+    "params": {
+      "text": "a man snoring loudly and steadily in a quiet hotel room at night, heard through a wooden door, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:17.845Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/parrot.mp3",
+    "prompt": "an african grey parrot chattering and whistling softly at night, indoors, loopable",
+    "params": {
+      "text": "an african grey parrot chattering and whistling softly at night, indoors, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:20.564Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/typewriter.mp3",
+    "prompt": "a vintage manual typewriter typing in bursts with carriage return bell, small room, loopable",
+    "params": {
+      "text": "a vintage manual typewriter typing in bursts with carriage return bell, small room, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:24.354Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/drip.mp3",
+    "prompt": "a leaky bathroom tap dripping slowly into a sink, quiet night, loopable",
+    "params": {
+      "text": "a leaky bathroom tap dripping slowly into a sink, quiet night, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:27.664Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/cough.mp3",
+    "prompt": "an elderly man coughing occasionally in bed, muffled, loopable",
+    "params": {
+      "text": "an elderly man coughing occasionally in bed, muffled, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:31.157Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/baby.mp3",
+    "prompt": "a baby fussing and babbling softly at night, a parent hushing, loopable",
+    "params": {
+      "text": "a baby fussing and babbling softly at night, a parent hushing, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:34.543Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/dog.mp3",
+    "prompt": "a small dog whining and yapping occasionally behind a door, loopable",
+    "params": {
+      "text": "a small dog whining and yapping occasionally behind a door, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:38.152Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/clock.mp3",
+    "prompt": "a loud antique mantel clock ticking steadily, loopable",
+    "params": {
+      "text": "a loud antique mantel clock ticking steadily, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:41.342Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/kettle.mp3",
+    "prompt": "an electric kettle coming to the boil and clicking off, cup clinking, loopable",
+    "params": {
+      "text": "an electric kettle coming to the boil and clicking off, cup clinking, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:44.149Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/radio.mp3",
+    "prompt": "an old valve radio playing faint 1940s swing music with crackle, loopable",
+    "params": {
+      "text": "an old valve radio playing faint 1940s swing music with crackle, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:47.347Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/sewing.mp3",
+    "prompt": "a vintage treadle sewing machine running in short bursts, loopable",
+    "params": {
+      "text": "a vintage treadle sewing machine running in short bursts, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:50.948Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/footsteps.mp3",
+    "prompt": "heavy footsteps pacing back and forth on creaky wooden floorboards, loopable",
+    "params": {
+      "text": "heavy footsteps pacing back and forth on creaky wooden floorboards, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:54.245Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/laughter.mp3",
+    "prompt": "a television playing an old sitcom with studio audience laughter, muffled, loopable",
+    "params": {
+      "text": "a television playing an old sitcom with studio audience laughter, muffled, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:22:57.845Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/purr.mp3",
+    "prompt": "a cat purring and meowing softly close by, loopable",
+    "params": {
+      "text": "a cat purring and meowing softly close by, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:23:01.453Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/harmonica.mp3",
+    "prompt": "a harmonica playing a slow lonely blues tune, loopable",
+    "params": {
+      "text": "a harmonica playing a slow lonely blues tune, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:23:04.942Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/sound-generation",
+    "file": "public/sfx/musicbox.mp3",
+    "prompt": "a wind-up music box playing a gentle waltz, slowing down, loopable",
+    "params": {
+      "text": "a wind-up music box playing a gentle waltz, slowing down, loopable",
+      "loop": true,
+      "duration_seconds": 6,
+      "prompt_influence": 0.5
+    },
+    "bytes": 97009,
+    "createdAt": "2026-12-04T02:23:08.448Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-1.mp3",
+    "text": "Evening. It's Margaret. Bit of a mess, I'm afraid: the day porter dropped the key rack and the tags came off. Three guests on the first floor. Have a listen at their doors and hang each key on the right hook before the morning shift. Ring the dawn bell when you're done.",
+    "bytes": 261267,
+    "createdAt": "2026-12-04T02:23:11.862Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-2.mp3",
+    "text": "Margaret again. Two of tonight's rooms have hung the Do Not Disturb sign, so no lurking at those doors. The walls in this place are thin, though. Stand between two rooms and you'll hear both of them.",
+    "bytes": 206932,
+    "createdAt": "2026-12-04T02:23:13.255Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-3.mp3",
+    "text": "Five rooms in the west wing tonight and only four guests, so one room is empty. Nobody's answering their door after eleven. You'll have to work it out from the walls.",
+    "bytes": 147582,
+    "createdAt": "2026-12-04T02:23:13.955Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-4.mp3",
+    "text": "Tonight it's the annex, two floors of three. Sound carries through the heating vents between floors, so use them. One room is empty, and the register has a note or two.",
+    "bytes": 168062,
+    "createdAt": "2026-12-04T02:23:14.845Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-5.mp3",
+    "text": "One of tonight's guests is Sister Agnes. She's taken a vow of silence, so you won't hear a thing from her. Silence is still a clue, love.",
+    "bytes": 160957,
+    "createdAt": "2026-12-04T02:23:15.555Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/text-to-speech",
+    "voice": "Alice - Clear, Engaging Educator",
+    "file": "public/vo/night-6.mp3",
+    "text": "Last night before they close us, love. All our regulars came back to say goodbye. Eight rooms, seven bookings. Mr. Abbott, who owned the place, booked one as well. Do this one properly, for him.",
+    "bytes": 196483,
+    "createdAt": "2026-12-04T02:23:16.756Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/music",
+    "file": "public/music/night.mp3",
+    "prompt": "Quiet late-night hotel lobby music: soft brushed jazz piano and upright bass, slow tempo, warm and a little melancholy, sparse so that sounds can be heard over it, seamless loop",
+    "params": {
+      "prompt": "Quiet late-night hotel lobby music: soft brushed jazz piano and upright bass, slow tempo, warm and a little melancholy, sparse so that sounds can be heard over it, seamless loop",
+      "music_length_ms": 120000,
+      "force_instrumental": true
+    },
+    "bytes": 1760070,
+    "createdAt": "2026-12-04T02:24:33.041Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/music",
+    "file": "public/music/dawn.mp3",
+    "prompt": "Short gentle resolution sting: celesta and soft strings rising like the first light of dawn, hopeful, ends on a held major chord",
+    "params": {
+      "prompt": "Short gentle resolution sting: celesta and soft strings rising like the first light of dawn, hopeful, ends on a held major chord",
+      "music_length_ms": 12000,
+      "force_instrumental": true
+    },
+    "bytes": 193141,
+    "createdAt": "2026-12-04T02:24:43.043Z"
+  },
+  {
+    "tool": "ElevenLabs",
+    "api": "v1/music",
+    "file": "public/music/farewell.mp3",
+    "prompt": "Tender waltz on a slightly out-of-tune upright piano with a music box melody on top, nostalgic farewell to an old hotel, slow",
+    "params": {
+      "prompt": "Tender waltz on a slightly out-of-tune upright piano with a music box melody on top, nostalgic farewell to an old hotel, slow",
+      "music_length_ms": 60000,
+      "force_instrumental": true
+    },
+    "bytes": 960514,
+    "createdAt": "2026-12-04T02:24:50.359Z"
+  }
+]

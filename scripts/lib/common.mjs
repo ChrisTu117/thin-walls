@@ -14,7 +14,9 @@ export function env(name) {
       if (m && !(m[1] in process.env)) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
     }
   }
-  const v = process.env[name];
+  // instabox Secrets: the environment holds a placeholder that the outbound proxy swaps for the real key
+  const ALIASES = { ELEVENLABS_API_KEY: ['ELEVEN_LAB_API_KEY', 'ELEVEN_LABS_API_KEY'], RODIN_API_KEY: ['HYPER3D_API_KEY'] };
+  const v = process.env[name] ?? (ALIASES[name] ?? []).map((a) => process.env[a]).find(Boolean);
   if (!v) {
     console.error(`${name} is not set. Add it to ${path.relative(process.cwd(), file)} (see chroma/用户要做的事.md).`);
     process.exit(2);
