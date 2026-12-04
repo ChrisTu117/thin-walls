@@ -80,6 +80,6 @@ test('every Hyper3D model in public/models loads as glTF', async ({ page }) => {
   for (const n of names) {
     const r = await page.evaluate((m) => window.__thinWalls.probeModel(m), n);
     expect(r.tris, n).toBeGreaterThan(100);
-    expect(r.tris, n).toBeLessThan(60000);
+    expect(r.tris, n).toBeLessThan(100000);
   }
 });

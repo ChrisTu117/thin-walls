@@ -9,6 +9,7 @@ const W = 4; // room width
 const H = 3; // room height
 const D = 3; // room depth
 const GAP = 0.18;
+const DESK_W = 1.5; // night porter's desk, left of the building
 
 const loader = new GLTFLoader();
 const modelCache = {};
@@ -153,6 +154,7 @@ export class Hotel {
     const sign = this.#label('<div class="hotel-sign">HOTEL HALCYON</div>');
     sign.position.set(0, topY + 0.55, D / 2);
     this.group.add(roof, ground, sign);
+    this.#porterDesk(totalW);
     for (const p of level.points) this.#addMarker(p);
     this.#frameCamera();
   }
@@ -165,7 +167,7 @@ export class Hotel {
 
   #frameCamera() {
     if (!this.level) return;
-    const width = this.cols * (W + GAP);
+    const width = this.cols * (W + GAP) + 2 * (DESK_W + 0.6); // keep the porter's desk in frame
     const height = this.floors * (H + GAP) + 1;
     const fov = (this.camera.fov * Math.PI) / 180;
     const distH = height / 2 / Math.tan(fov / 2);
@@ -234,7 +236,9 @@ export class Hotel {
         for (const s of guest.sounds) {
           const obj = (await loadModel(s)) ?? placeholderProp(s);
           fitInto(obj, 1.1);
-          obj.position.set(-0.9 + k * 1.3, 0.05, -0.2 + (k % 2) * 0.6);
+          obj.position.x = -0.9 + k * 1.3;
+          obj.position.y += 0.05; // fitInto already rested it on y = 0
+          obj.position.z = -0.2 + (k % 2) * 0.6;
           obj.traverse((o) => {
             if (o.isMesh) o.castShadow = true;
           });
@@ -248,7 +252,9 @@ export class Hotel {
   async #furnish(roomId) {
     const bed = (await loadModel('bed')) ?? placeholderBed();
     fitInto(bed, 1.9);
-    bed.position.set(0.7, 0.05, -0.55);
+    bed.position.x = 0.7;
+    bed.position.y += 0.05;
+    bed.position.z = -0.55;
     bed.traverse((o) => {
       if (o.isMesh) {
         o.castShadow = true;
@@ -256,6 +262,35 @@ export class Hotel {
       }
     });
     this.rooms[roomId]?.group.add(bed);
+  }
+
+  /** The night porter's desk in front of the building: key rack and the dawn bell. */
+  async #porterDesk(totalW) {
+    const desk = new THREE.Group();
+    desk.position.set(-totalW / 2 - DESK_W / 2 - 0.4, -0.05, D / 2 - 0.6);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(DESK_W, 0.75, 0.6), new THREE.MeshStandardMaterial({ color: 0x4a2c1c, roughness: 0.7 }));
+    top.position.y = 0.375;
+    top.castShadow = top.receiveShadow = true;
+    desk.add(top);
+    const lamp = new THREE.PointLight(0xffc27a, 3, 3.5);
+    lamp.position.set(0, 1.6, 0.6);
+    desk.add(lamp);
+    this.group.add(desk);
+    const [rack, bell] = await Promise.all([loadModel('keyrack'), loadModel('bell')]);
+    if (rack) {
+      fitInto(rack, 0.9);
+      rack.position.x = -0.25;
+      rack.position.y += 0.75;
+      rack.position.z = -0.12;
+      desk.add(rack);
+    }
+    if (bell) {
+      fitInto(bell, 0.28);
+      bell.position.x = 0.5;
+      bell.position.z = 0.1;
+      bell.position.y += 0.75;
+      desk.add(bell);
+    }
   }
 
   #label(html) {
