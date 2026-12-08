@@ -43,6 +43,10 @@ export class Hotel {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
     this.renderer.shadowMap.enabled = true;
+    // The hotel is static, so shadow maps are redrawn only when something is added
+    // (one point-light shadow per room would otherwise cost six extra passes per room per frame).
+    this.renderer.shadowMap.autoUpdate = false;
+    this.shadowsDirty = 2;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     container.appendChild(this.renderer.domElement);
     this.labels = new CSS2DRenderer();
@@ -156,6 +160,7 @@ export class Hotel {
     this.group.add(roof, ground, sign);
     this.#porterDesk(totalW);
     for (const p of level.points) this.#addMarker(p);
+    this.#dirty();
     this.#frameCamera();
   }
 
@@ -167,14 +172,17 @@ export class Hotel {
 
   #frameCamera() {
     if (!this.level) return;
-    const width = this.cols * (W + GAP) + 2 * (DESK_W + 0.6); // keep the porter's desk in frame
+    const extra = DESK_W + 0.6; // the porter's desk stands left of the building
+    const width = this.cols * (W + GAP) + extra + 0.4;
+    const cx = -extra / 2;
     const height = this.floors * (H + GAP) + 1;
     const fov = (this.camera.fov * Math.PI) / 180;
     const distH = height / 2 / Math.tan(fov / 2);
     const distW = width / 2 / Math.tan(fov / 2) / this.camera.aspect;
-    const dist = Math.max(distH, distW) * 1.2 + D;
-    this.camera.position.set(0, height / 2, dist);
-    this.camera.lookAt(0, height / 2 - 0.2, 0);
+    // distances are to the open front of the rooms (z = D / 2)
+    const dist = Math.max(distH, distW) * 1.1 + D / 2;
+    this.camera.position.set(cx, height / 2, dist);
+    this.camera.lookAt(cx, height / 2 - 0.2, 0);
   }
 
   #addMarker(p) {
@@ -235,14 +243,16 @@ export class Hotel {
         let k = 0;
         for (const s of guest.sounds) {
           const obj = (await loadModel(s)) ?? placeholderProp(s);
-          fitInto(obj, 1.1);
-          obj.position.x = -0.9 + k * 1.3;
+          fitInto(obj, PROP_SIZE[s] ?? 1);
+          const [x, z] = PROP_SLOTS[k % PROP_SLOTS.length];
+          obj.position.x = x;
           obj.position.y += 0.05; // fitInto already rested it on y = 0
-          obj.position.z = -0.2 + (k % 2) * 0.6;
+          obj.position.z = z;
           obj.traverse((o) => {
             if (o.isMesh) o.castShadow = true;
           });
           room.props.add(obj);
+          this.#dirty();
           k++;
         }
       }
@@ -262,6 +272,7 @@ export class Hotel {
       }
     });
     this.rooms[roomId]?.group.add(bed);
+    this.#dirty();
   }
 
   /** The night porter's desk in front of the building: key rack and the dawn bell. */
@@ -276,21 +287,40 @@ export class Hotel {
     lamp.position.set(0, 1.6, 0.6);
     desk.add(lamp);
     this.group.add(desk);
+    this.desk = desk;
+    this.deskLamp = lamp;
     const [rack, bell] = await Promise.all([loadModel('keyrack'), loadModel('bell')]);
     if (rack) {
-      fitInto(rack, 0.9);
-      rack.position.x = -0.25;
+      fitInto(rack, 0.8);
+      rack.position.x = -0.3;
       rack.position.y += 0.75;
       rack.position.z = -0.12;
       desk.add(rack);
+      this.#dirty();
     }
     if (bell) {
       fitInto(bell, 0.28);
-      bell.position.x = 0.5;
+      bell.position.x = 0.58;
       bell.position.z = 0.1;
       bell.position.y += 0.75;
       desk.add(bell);
+      this.#dirty();
     }
+  }
+
+  /** Ending: Mr. Abbott leaves his music box on the porter's desk. */
+  async leaveOnDesk(name) {
+    const desk = this.desk;
+    const obj = await loadModel(name);
+    if (!obj || !desk || this.desk !== desk) return;
+    fitInto(obj, 0.3);
+    obj.position.x = 0.22;
+    obj.position.y += 0.75;
+    obj.position.z = 0.12;
+    obj.rotation.y = 0.5;
+    desk.add(obj);
+    this.#dirty();
+    this.deskLamp.intensity = 6;
   }
 
   #label(html) {
@@ -318,7 +348,15 @@ export class Hotel {
     else if (hit?.room) this.onRoom?.(hit.room);
   }
 
+  #dirty() {
+    this.shadowsDirty = 2;
+  }
+
   #frame() {
+    if (this.shadowsDirty > 0) {
+      this.renderer.shadowMap.needsUpdate = true;
+      this.shadowsDirty--;
+    }
     const t = this.clock.getElapsedTime();
     for (const [id, mk] of Object.entries(this.markers ?? {})) {
       const hot = this.hovered?.point === id;
@@ -350,6 +388,11 @@ function fitInto(obj, size) {
   obj.position.y -= box2.min.y;
 }
 
+// Largest dimension of each revealed prop (room is 4 wide, bed 1.9). Sized for readability
+// from the dollhouse camera rather than strict real-world scale.
+const PROP_SIZE = { cello: 1.5, baby: 1.3, parrot: 1.3, sewing: 1.15, drip: 1.0, snore: 0.95, cough: 0.95, dog: 0.95, radio: 0.9, laughter: 0.9, clock: 0.8, typewriter: 0.8, footsteps: 0.8, purr: 0.8, kettle: 0.75, harmonica: 0.75, musicbox: 0.75 };
+// Free floor left of the bed: back-left corner, then front-left.
+const PROP_SLOTS = [[-1.3, -0.75], [-0.85, 0.75]];
 const PROP_COLORS = { snore: 0x7f8fb0, parrot: 0x3fae5a, typewriter: 0x333333, cello: 0x8a4b22, drip: 0x6fb7ff, cough: 0xd0d0d0, baby: 0xf7c6d9, dog: 0xa0673a, clock: 0xc9a14a, kettle: 0xb0b0b8, radio: 0x7a4a2a, sewing: 0x222222, footsteps: 0x5a3a2a, laughter: 0x445566, purr: 0xe08a2e, harmonica: 0xc0c0c0, musicbox: 0xd9b26a };
 function placeholderProp(sound) {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.4, 0), new THREE.MeshStandardMaterial({ color: PROP_COLORS[sound] ?? 0x999999, roughness: 0.6, flatShading: true }));

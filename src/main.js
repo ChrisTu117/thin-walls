@@ -210,15 +210,17 @@ function solved() {
   save.stars[level.id] = Math.max(save.stars[level.id] ?? 0, stars);
   persist();
   hotel.reveal(level);
+  setStatus('Dawn. The lamps come on and every guest is where you said.');
   const i = levels.indexOf(level);
   const last = i === levels.length - 1;
   setMusic(last ? 'farewell' : 'dawn', 0.5);
+  if (last) setTimeout(() => hotel.leaveOnDesk('musicbox'), 1800);
   setTimeout(() => {
     $('#done-title').textContent = last ? 'The Halcyon sleeps' : 'Every key in its place';
     $('#done-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
     $('#done-text').textContent = last
       ? 'Room 204 was Mr. Abbott’s first room, seventy years ago. In the morning he leaves the music box on the front desk, with a note: “For the night porter, who always listened.”'
-      : `Rang the bell ${rings} time${rings > 1 ? 's' : ''}. The morning shift finds every key on its hook.`;
+      : `${rings === 1 ? 'Solved on the first ring' : `Solved on ring ${rings}`}. The morning shift finds every key on its hook.`;
     $('#next').textContent = last ? 'Credits' : 'Next night';
     $('#next').onclick = () => {
       $('#done').hidden = true;

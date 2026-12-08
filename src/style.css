@@ -23,7 +23,7 @@ button.primary { background: #6b4a1f; border-color: #a77a36; }
 #game header h2 { flex: 1; margin: 0; font-size: 1.15rem; font-weight: normal; color: var(--gold); }
 #stage { position: relative; overflow: hidden; min-height: 0; }
 #stage canvas { display: block; }
-.labels { position: absolute; inset: 0; pointer-events: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; /* own stacking context: CSS2DRenderer gives each label a large z-index */ }
 .room-no { font-size: 13px; color: #d9c9a8; background: #0008; padding: 1px 6px; border-radius: 3px; display: inline-block; }
 .tag { display: none; margin-top: 3px; font-size: 12px; background: #e9d9b0; color: #2a1a10; padding: 2px 7px; border-radius: 3px 10px 10px 3px; box-shadow: 0 2px 4px #0008; }
 .tag.on { display: inline-block; }
