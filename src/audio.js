@@ -67,15 +67,13 @@ export function playMix(ids, { muffled = false, seconds = 4.5, onEnd } = {}) {
   });
   const handle = { sources, out, onEnd };
   active.add(handle);
-  if (sources.length === 0) {
-    setTimeout(() => finish(handle), seconds * 1000);
-  } else {
-    sources[0].onended = () => finish(handle);
-  }
+  window.__thinWallsAudioLog?.push({ kind: 'mix', ids, muffled, seconds, t: performance.now() });
+  setTimeout(() => finish(handle), seconds * 1000);
   return handle;
 }
 
 export function stopAll() {
+  if (active.size) window.__thinWallsAudioLog?.push({ kind: 'stop', t: performance.now() });
   for (const h of [...active]) {
     for (const s of h.sources) {
       try {

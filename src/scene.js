@@ -214,6 +214,18 @@ export class Hotel {
     this.markers[p.id] = { group: m, ring, core, heard: false, playing: false };
   }
 
+  /** Screen position (client px) of a listening point or a room's middle; used by the capture script. */
+  screenPos(kind, id) {
+    const obj = kind === 'point' ? this.markers[id]?.group : this.rooms[id]?.group;
+    if (!obj) return null;
+    const v = new THREE.Vector3();
+    obj.getWorldPosition(v);
+    if (kind === 'room') v.y += 0.6;
+    v.project(this.camera);
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height };
+  }
+
   setPlaying(pointId, playing) {
     const mk = this.markers[pointId];
     if (mk) mk.playing = playing;

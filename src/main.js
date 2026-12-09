@@ -248,6 +248,6 @@ $('#play').onclick = () => {
 };
 
 // test hook used by the Playwright checks
-window.__thinWalls = { probeModel, levels, get level() { return level; }, get guess() { return guess; }, hangKey, select: (id) => { selected = id; updateRegister(); }, start, snapshot: () => hotel.snapshot() };
+window.__thinWalls = { probeModel, levels, get level() { return level; }, get guess() { return guess; }, hangKey, select: (id) => { selected = id; updateRegister(); }, start, snapshot: () => hotel.snapshot(), screenPos: (k, id) => hotel.screenPos(k, id) };
 
 renderTitle();
